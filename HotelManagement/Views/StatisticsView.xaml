@@ -1,0 +1,84 @@
+﻿<UserControl x:Class="HotelManagement.Views.StatisticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:HotelManagement.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             mc:Ignorable="d" d:DesignHeight="600" d:DesignWidth="800">
+
+    <UserControl.DataContext>
+        <vm:StatisticsViewModel />
+    </UserControl.DataContext>
+
+    <Grid Background="White" Margin="20">
+        <StackPanel>
+            <TextBlock Text="THỐNG KÊ KHÁCH SẠN" FontSize="24" FontWeight="Bold" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+            <!-- Bộ lọc thời gian -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <ComboBox Width="150" SelectedItem="{Binding SelectedPeriodType}" Margin="0,0,10,0">
+                    <ComboBoxItem Content="Tháng"/>
+                    <ComboBoxItem Content="Tuần"/>
+                </ComboBox>
+
+                <DatePicker Width="200"
+            SelectedDate="{Binding SelectedDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            SelectedDateFormat="Short">
+                    <DatePicker.Resources>
+                        <Style TargetType="DatePickerTextBox">
+                            <Setter Property="Control.Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DatePickerTextBox">
+                                        <TextBox x:Name="PART_TextBox"
+                                 Text="{Binding Path=SelectedDate, RelativeSource={RelativeSource AncestorType=DatePicker}, StringFormat='dd/MM/yyyy', Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 Background="{TemplateBinding Background}"
+                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                 BorderThickness="{TemplateBinding BorderThickness}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </DatePicker.Resources>
+                </DatePicker>
+            </StackPanel>
+
+            <!-- Biểu đồ doanh thu -->
+            <GroupBox Header="Biểu đồ doanh thu" Margin="0,0,0,20">
+                <lvc:CartesianChart Series="{Binding RevenueSeries}" LegendLocation="Right" Height="300">
+                    <lvc:CartesianChart.AxisX>
+                        <lvc:Axis Title="Thời gian" Labels="{Binding Labels}" />
+                    </lvc:CartesianChart.AxisX>
+                    <lvc:CartesianChart.AxisY>
+                        <lvc:Axis Title="Doanh thu (đ)" LabelFormatter="{Binding YFormatter}" />
+                    </lvc:CartesianChart.AxisY>
+                </lvc:CartesianChart>
+            </GroupBox>
+
+            <!-- Thống kê tình trạng phòng -->
+            <GroupBox Header="Tình trạng phòng" Margin="0,0,0,20">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                    <TextBlock Text="Phòng trống: " FontWeight="Bold" Margin="10,0"/>
+                    <TextBlock Text="{Binding RoomSummary.AvailableCount}" Margin="10,0"/>
+                    <TextBlock Text="Đã đặt: " FontWeight="Bold" Margin="10,0"/>
+                    <TextBlock Text="{Binding RoomSummary.BookedCount}" Margin="10,0"/>
+                    
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Thống kê tổng hợp -->
+            <GroupBox Header="Tổng quan" Margin="0,0,0,20">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                   
+                    <TextBlock Text="Số khách trong tháng: " FontWeight="Bold" Margin="10,0"/>
+                    <TextBlock Text="{Binding CustomerCountThisMonth}" Margin="10,0"/>
+                    <TextBlock Text="Tổng hóa đơn: " FontWeight="Bold" Margin="10,0"/>
+                    <TextBlock Text="{Binding TotalInvoiceCount}" Margin="10,0"/>
+                    <TextBlock Text="Tổng doanh thu tháng: " FontWeight="Bold" Margin="10,0"/>
+                    <TextBlock Text="{Binding TotalRevenueThisMonth, StringFormat=N0}" Margin="10,0"/>
+                    <TextBlock Text="đ" Margin="5,0"/>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </Grid>
+</UserControl>

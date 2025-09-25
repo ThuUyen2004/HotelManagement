@@ -1,0 +1,99 @@
+﻿<UserControl x:Class="HotelManagement.Views.NavigationBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:HotelManagement.Views"
+             mc:Ignorable="d"
+             Background="#D9CFFF">
+    <Grid Background="#D9CFFF">
+        <StackPanel x:Name="NavPanel"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="5">
+            <!-- Quản lý loại phòng -->
+            <Border Name="BorderRoomType" Tag="RoomType" MouseDown="NavItem_MouseDown" CornerRadius="20"
+                    Background="#EDE4FF" Margin="3" Padding="10" MinWidth="80" MaxWidth="180" Cursor="Hand">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/img/bed.png" Width="40" Height="40" Margin="0,0,0,5"/>
+                    <TextBlock Text="Loại phòng" FontSize="12" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Quản lý phòng -->
+            <Border Name="BorderRoom" Tag="Room" MouseDown="NavItem_MouseDown" CornerRadius="20"
+                    Background="#EDE4FF" Margin="3" Padding="10" MinWidth="120" MaxWidth="180" Cursor="Hand">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/img/interior-design.png" Width="40" Height="40" Margin="0,0,0,5"/>
+                    <TextBlock Text="Danh sách phòng" FontSize="12" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Nhân viên -->
+            <Border Name="BorderEmployee" Tag="Employee" MouseDown="NavItem_MouseDown" CornerRadius="20"
+         Background="#EDE4FF" Margin="3" Padding="10" MinWidth="90" MaxWidth="180" Cursor="Hand">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/img/teamwork.png" Width="40" Height="40" Margin="0,0,0,5"/>
+                    <TextBlock Text="Nhân viên" FontSize="12" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Phụ thu -->
+            <Border Name="BorderPhi" Tag="PhuThu" MouseDown="NavItem_MouseDown" CornerRadius="20"
+        Background="#EDE4FF" Margin="3" Padding="10" MinWidth="100" MaxWidth="140" Cursor="Hand">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/img/24-7.png" Width="40" Height="40" Margin="0,0,0,5"/>
+                    <TextBlock Text=" Phí dịch vụ" FontSize="12" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- Quản lý khách thuê -->
+            <Border Name="BorderCustomer" Tag="Customer" MouseDown="NavItem_MouseDown" CornerRadius="20"
+                    Background="#EDE4FF" Margin="3" Padding="10" MinWidth="120" MaxWidth="180" Cursor="Hand">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/img/communication.png" Width="40" Height="40" Margin="0,0,0,5"/>
+                    <TextBlock Text="Khách thuê" FontSize="12" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            
+
+            <!-- Đặt & trả phòng -->
+            <Border Name="BorderBooking" Tag="Booking" MouseDown="NavItem_MouseDown" CornerRadius="20"
+                    Background="#EDE4FF" Margin="3" Padding="10" MinWidth="120" MaxWidth="180" Cursor="Hand">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/img/check-in.png" Width="40" Height="40" Margin="0,0,0,5"/>
+                    <TextBlock Text="Đặt phòng" FontSize="12" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+            <Border Name="Tra" Tag="Tra" MouseDown="NavItem_MouseDown" CornerRadius="20"
+        Background="#EDE4FF" Margin="3" Padding="10" MinWidth="120" MaxWidth="180" Cursor="Hand">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/img/log-out.png" Width="40" Height="40" Margin="0,0,0,5"/>
+                    <TextBlock Text="Trả phòng" FontSize="12" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Hóa đơn -->
+            <Border Name="BorderInvoice" Tag="Invoice" MouseDown="NavItem_MouseDown" CornerRadius="20"
+                    Background="#EDE4FF" Margin="3" Padding="10" MinWidth="100" MaxWidth="140" Cursor="Hand">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/img/transaction.png" Width="40" Height="40" Margin="0,0,0,5"/>
+                    <TextBlock Text="Hóa đơn" FontSize="12" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+           
+
+            <!-- Thống kê -->
+            <Border Name="BorderReport" Tag="Report" MouseDown="NavItem_MouseDown" CornerRadius="20"
+                    Background="#EDE4FF" Margin="3" Padding="10" MinWidth="80" MaxWidth="150" Cursor="Hand">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Source="/img/analysis.png" Width="40" Height="40" Margin="0,0,0,5"/>
+                    <TextBlock Text="Thống kê" FontSize="12" FontWeight="Bold" TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

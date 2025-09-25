@@ -1,0 +1,227 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="HotelManagement.Views.BookingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="clr-namespace:HotelManagement.ViewModels"
+             xmlns:converters="clr-namespace:HotelManagement.Converters"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <converters:StringNullOrEmptyToVisibilityConverter x:Key="StringNullOrEmptyToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <UserControl.DataContext>
+        <vm:BookingViewModel />
+    </UserControl.DataContext>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="8*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Menu bên trái -->
+        <StackPanel Grid.Column="0" Background="#D9CFFF" VerticalAlignment="Stretch">
+            <Border Background="#EDE4FF" CornerRadius="20" Padding="5" Margin="15" Cursor="Hand" MouseDown="Booking_Click">
+                <StackPanel>
+                    <Image Source="/img/check-in.png" Width="30" Height="30" Margin="0,0,0,5"/>
+                    <TextBlock Text="Đặt phòng" HorizontalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Nội dung bên phải -->
+        <Grid Grid.Column="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Danh sách phòng trống -->
+            <StackPanel Grid.Row="0" Visibility="{Binding IsRoomsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="Danh sách phòng trống" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <ListView ItemsSource="{Binding AvailableRooms}" Height="400" SelectedItem="{Binding SelectedRoom, Mode=TwoWay}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Tên phòng" DisplayMemberBinding="{Binding RoomNumber}" Width="250"/>
+                            <GridViewColumn Header="Loại phòng" DisplayMemberBinding="{Binding RoomType}" Width="300"/>
+                            <GridViewColumn Header="Trạng thái" DisplayMemberBinding="{Binding Status}" Width="150"/>
+                            <GridViewColumn Header="Hành động" Width="250">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button 
+                Content="Chọn phòng" 
+                Command="{Binding DataContext.BookRoomCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                CommandParameter="{Binding}" 
+                Padding="5" 
+                Margin="5"
+                Background="Green" 
+                Foreground="White" 
+                FontWeight="SemiBold"
+                Cursor="Hand"
+                BorderBrush="DarkGreen"
+                BorderThickness="1"
+                Width="100"
+                HorizontalAlignment="Center"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </StackPanel>
+
+            <!-- Form tìm kiếm khách hàng -->
+            <StackPanel Grid.Row="1" Grid.Column="1" Visibility="{Binding IsSearchCustomerVisible, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,10,0,20">
+                <TextBlock Text="Nhập thông tin để tìm kiếm khách hàng" FontWeight="Bold" FontSize="16" Margin="0,10"/>
+                <TextBlock Text="Số điện thoại" Foreground="Gray" Margin="0,0,0,5" Visibility="{Binding CustomerPhone, Converter={StaticResource StringNullOrEmptyToVisibilityConverter}}"/>
+                <TextBox Text="{Binding CustomerPhone, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" />
+                <Button Content="Tìm kiếm" Command="{Binding SearchCustomerCommand}" Margin="0,10"/>
+            </StackPanel>
+
+            <!-- Nếu đã tìm thấy khách -->
+            <StackPanel Grid.Row="2" Background="#FFFFFF" Margin="0,10" Visibility="{Binding IsCustomerFoundVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="Thông tin khách hàng" FontWeight="Bold" FontSize="16" Margin="0,20,0,10"/>
+                <TextBlock Text="Tên khách hàng" Margin="5,10,0,0"/>
+                <TextBlock Text="{Binding FoundCustomerName}" Margin="150,0,0,5"/>
+                <TextBlock Text="Số điện thoại" Margin="5,10,0,0"/>
+                <TextBlock Text="{Binding FoundCustomerPhone}" Margin="150,0,0,10"/>
+                <TextBlock Text="Email" Margin="5,10,0,0"/>
+                <TextBlock Text="{Binding FoundCustomerEmail}" Margin="150,0,0,10"/>
+                <TextBlock Text="Thông tin đặt phòng" FontWeight="Bold" FontSize="16" Margin="0,20,0,10"/>
+                <TextBlock Text="Thời gian nhận phòng" Margin="5,10,0,0"/>
+                <Border CornerRadius="10" Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" Margin="150,0" Padding="10">
+                    <DockPanel>
+                        <TextBox Width="200" HorizontalAlignment="Center" Text="{Binding CheckInTime, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" BorderThickness="0" FontSize="16"/>
+                    </DockPanel>
+                </Border>
+                <TextBlock Text="Thời gian trả phòng dự kiến" Margin="5,10,0,0"/>
+                <Border CornerRadius="10" Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" Margin="150,0" Padding="10">
+                    <DockPanel>
+                        <TextBox Width="200" HorizontalAlignment="Center" Text="{Binding CheckOutTime, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" BorderThickness="0" FontSize="16"/>
+                    </DockPanel>
+                </Border>
+
+                <Button Content="Xác nhận đặt phòng" Command="{Binding ConfirmBookingCommand}" Margin="0,20,0,10" Background="#4CAF50" Foreground="White" BorderBrush="Black" BorderThickness="1" Width="150" Padding="10,5"/>
+            </StackPanel>
+
+            <!-- Nếu KH chưa tồn tại -->
+            <StackPanel Grid.Row="3" Background="#FFFFFF" Margin="0,10" Visibility="{Binding IsAddNewCustomerVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="Thêm khách hàng mới" FontWeight="Bold" FontSize="16" Margin="0,20,0,10"/>
+                <TextBlock Text="Tên khách hàng"/>
+                <TextBox Text="{Binding CustomerName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                <TextBlock Text="Số điện thoại"/>
+                <TextBox Text="{Binding CustomerPhone, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                <TextBlock Text="Email"/>
+                <TextBox Text="{Binding CustomerEmail, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                <TextBlock Text="Địa chỉ"/>
+                <TextBox Text="{Binding CustomerAddress, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Thông tin đặt phòng" FontWeight="Bold" FontSize="16" Margin="0,10,0,10"/>
+                <TextBlock Text="Thời gian nhận phòng"/>
+                <TextBox Text="{Binding CheckInTime, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                <TextBlock Text="Thời gian trả phòng dự kiến"/>
+                <TextBox Text="{Binding CheckOutTime, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"/>
+
+                <Button Content="Thêm khách và đặt phòng" Command="{Binding AddCustomerAndBookingCommand}" Margin="0,10" Background="#2196F3" Foreground="White" Padding="10,5"/>
+            </StackPanel>
+
+            <!-- Chi tiết đặt phòng -->
+            <StackPanel Grid.Row="4" Margin="0,10"
+            Visibility="{Binding IsBookingDetailVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Border Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" CornerRadius="10" Padding="8" Width="300" HorizontalAlignment="Center">
+                    <StackPanel>
+                        <!-- Booking Header -->
+                        <TextBlock Text="THÔNG TIN ĐẶT PHÒNG" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                        <TextBlock Text="Khách Sạn Uyên Hân nè!!" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <TextBlock Text="Địa chỉ: 123 Đường ABC, tỉnh Bình Dương" FontSize="8" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+                        <!-- Booking Info Table -->
+                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5">
+                            <StackPanel>
+                                <Grid Background="#EDE4FF">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="3*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Mục" FontWeight="Bold" FontSize="10" Margin="5,2"/>
+                                    <TextBlock Grid.Column="1" Text="Chi Tiết" FontWeight="Bold" FontSize="10" Margin="5,2"/>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="3*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Tên khách hàng" FontSize="8" Margin="5,2"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding BookingDetailCustomerName, FallbackValue='N/A'}" FontSize="8" Margin="5,2"/>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="3*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Số điện thoại" FontSize="8" Margin="5,2"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding BookingDetailPhone, FallbackValue='N/A'}" FontSize="8" Margin="5,2"/>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="3*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Email" FontSize="8" Margin="5,2"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding BookingDetailEmail, FallbackValue='N/A'}" FontSize="8" Margin="5,2"/>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="3*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Phòng" FontSize="8" Margin="5,2"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding BookingDetailRoom, FallbackValue='N/A'}" FontSize="8" Margin="5,2"/>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="3*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Nhận phòng" FontSize="8" Margin="5,2"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding BookingDetailCheckIn, FallbackValue='N/A'}" FontSize="8" Margin="5,2"/>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="3*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Trả phòng" FontSize="8" Margin="5,2"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding BookingDetailCheckOut, FallbackValue='N/A'}" FontSize="8" Margin="5,2"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Footer -->
+                        <TextBlock Text="Cảm ơn quý khách đã đặt phòng tại khách sạn chúng tôi!" FontSize="8" FontStyle="Italic" HorizontalAlignment="Center" Margin="0,10,0,5"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Print Button -->
+                <Button Content="In" Width="100" Height="30" Margin="0,10,0,0"
+          Command="{Binding PrintBookingDetailCommand}" />
+            </StackPanel>
+
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,215 @@
+﻿<UserControl x:Class="HotelManagement.Views.RoomTypeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:HotelManagement.ViewModels"
+             xmlns:converters="clr-namespace:HotelManagement.Converters">
+
+    <UserControl.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <UserControl.DataContext>
+        <vm:RoomTypeViewModel />
+    </UserControl.DataContext>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="8*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel x:Name="NavPanel" Grid.Column="0" Background="#D9CFFF" VerticalAlignment="Stretch">
+            <Border Background="#EDE4FF" CornerRadius="20" Padding="5" Margin="15" Cursor="Hand"
+                    MouseDown="NavItem_MouseDown">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Role}" Value="receptionist">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel>
+                    <Image Source="/img/bed.png" Width="30" Height="30" Margin="0,0,0,5"/>
+                    <TextBlock Text="Thêm loại phòng" HorizontalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <ContentControl Grid.Column="1" Margin="10">
+            <ContentControl.Style>
+                <Style TargetType="ContentControl">
+                    <Setter Property="Content" Value="{Binding}" />
+                    <Style.Triggers>
+                        <!-- Form sửa -->
+                        <DataTrigger Binding="{Binding IsEditFormVisible}" Value="True">
+                            <Setter Property="ContentTemplate">
+                                <Setter.Value>
+                                    <DataTemplate>
+                                        <StackPanel Background="#FFFFFF" Margin="10">
+                                            <TextBlock Text="Form sửa loại phòng" FontSize="16" FontWeight="Bold" Margin="0,20,0,10"/>
+
+                                            <!-- Tên loại phòng -->
+                                            <TextBlock Text="Tên loại phòng" Margin="5,10,0,0"/>
+                                            <Border CornerRadius="10" Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" Margin="150,0" Padding="10">
+                                                <DockPanel>
+                                                    <TextBox Width="200" HorizontalAlignment="Center" Text="{Binding EditedRoomType.Name, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" BorderThickness="0" FontSize="16"/>
+                                                </DockPanel>
+                                            </Border>
+
+                                            <!-- Giá theo giờ -->
+                                            <TextBlock Text="Giá theo giờ" Margin="5,10,0,0"/>
+                                            <Border CornerRadius="10" Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" Margin="150,0" Padding="10">
+                                                <DockPanel>
+                                                    <Image Source="/img/clock_25px.png" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                                    <TextBox Width="100" HorizontalAlignment="Center" Text="{Binding EditedRoomType.PriceHour, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" BorderThickness="0" FontSize="16"/>
+                                                </DockPanel>
+                                            </Border>
+
+                                            <!-- Giá theo ngày -->
+                                            <TextBlock Text="Giá theo ngày" Margin="5,10,0,0"/>
+                                            <Border CornerRadius="10" Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" Margin="150,0" Padding="10">
+                                                <DockPanel>
+                                                    <Image Source="/img/clock_25px.png" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                                    <TextBox Width="100" HorizontalAlignment="Center" Text="{Binding EditedRoomType.PriceDay, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" BorderThickness="0" FontSize="16"/>
+                                                </DockPanel>
+                                            </Border>
+
+                                            <!-- Buttons: Save and Cancel -->
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,20,0,0">
+                                                <Button Content="Lưu thay đổi" Width="120" Command="{Binding SaveEditCommand}" Margin="5,0" 
+                                                        Background="#4CAF50" Foreground="White" BorderBrush="Black" BorderThickness="1" Padding="10,5"/>
+                                                <Button Content="Hủy" Width="80" Margin="5,0" Command="{Binding CancelEditCommand}" 
+                                                        Background="#FF5722" Foreground="White" BorderBrush="Black" BorderThickness="1" Padding="10,5"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+
+                        <!-- Form thêm -->
+                        <DataTrigger Binding="{Binding IsAddRoomTypeVisible}" Value="True">
+                            <Setter Property="ContentTemplate">
+                                <Setter.Value>
+                                    <DataTemplate>
+                                        <StackPanel Background="#FFFFFF" Margin="10">
+                                            <TextBlock Text="Form thêm loại phòng" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                                            <!-- Tên loại phòng -->
+                                            <TextBlock Text="Tên loại phòng" Margin="5,10,0,0"/>
+                                            <Border CornerRadius="10" Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" Margin="150,0" Padding="10">
+                                                <DockPanel>
+                                                    <TextBox Width="200" HorizontalAlignment="Center" Text="{Binding NewRoomTypeName, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" BorderThickness="0" FontSize="16"/>
+                                                </DockPanel>
+                                            </Border>
+
+                                            <!-- Giá theo giờ -->
+                                            <TextBlock Text="Giá theo giờ" Margin="5,10,0,0"/>
+                                            <Border CornerRadius="10" Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" Margin="150,0" Padding="10">
+                                                <DockPanel>
+                                                    <Image Source="/img/clock_25px.png" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                                    <TextBox Width="100" HorizontalAlignment="Center" Text="{Binding NewPriceHour, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" BorderThickness="0" FontSize="16"/>
+                                                </DockPanel>
+                                            </Border>
+
+                                            <!-- Giá theo ngày -->
+                                            <TextBlock Text="Giá theo ngày" Margin="5,10,0,0"/>
+                                            <Border CornerRadius="10" Background="#FFFFFF" BorderBrush="Black" BorderThickness="1" Margin="150,0" Padding="10">
+                                                <DockPanel>
+                                                    <Image Source="/img/clock_25px.png" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                                    <TextBox Width="100" HorizontalAlignment="Center" Text="{Binding NewPriceDay, UpdateSourceTrigger=PropertyChanged}" Background="Transparent" BorderThickness="0" FontSize="16"/>
+                                                </DockPanel>
+                                            </Border>
+
+                                            <!-- Buttons: Save and Cancel -->
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,20,0,0">
+                                                <Button Content="Lưu" Width="100" Margin="5,0" Command="{Binding AddRoomTypeCommand}" 
+                                                        Background="#4CAF50" Foreground="White" BorderBrush="Black" BorderThickness="1" Padding="10,5"/>
+                                                <Button Content="Hủy" Width="80" Margin="5,0" Command="{Binding CancelAddCommand}" 
+                                                        Background="#FF5722" Foreground="White" BorderBrush="Black" BorderThickness="1" Padding="10,5"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+
+                        <!-- Danh sách loại phòng -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsAddRoomTypeVisible}" Value="False"/>
+                                <Condition Binding="{Binding IsEditFormVisible}" Value="False"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="ContentTemplate">
+                                <Setter.Value>
+                                    <DataTemplate>
+                                        <ListView ItemsSource="{Binding RoomTypes}" Width="800" 
+                                                  ScrollViewer.HorizontalScrollBarVisibility="Hidden" 
+                                                  ScrollViewer.VerticalScrollBarVisibility="Visible">
+                                            <ListView.View>
+                                                <GridView>
+                                                    <GridViewColumn Header="Tên" DisplayMemberBinding="{Binding Name}" Width="200" />
+                                                    <GridViewColumn Header="Giá giờ" DisplayMemberBinding="{Binding PriceHour}" Width="200" />
+                                                    <GridViewColumn Header="Giá ngày" DisplayMemberBinding="{Binding PriceDay}" Width="200" />
+                                                    <GridViewColumn Header="Hành động" Width="200">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                                    <Button Content="Sửa"
+                                                                            Command="{Binding DataContext.EditRoomTypeCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                            CommandParameter="{Binding}" 
+                                                                            Margin="5,0"
+                                                                            Background="#F78C4B" Foreground="White"
+                                                                            FontWeight="Bold" Padding="5,2"
+                                                                            BorderBrush="DarkOrange" BorderThickness="1"
+                                                                            Cursor="Hand">
+                                                                        <Button.Style>
+                                                                            <Style TargetType="Button">
+                                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding DataContext.Role, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="receptionist">
+                                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                    </Button>
+                                                                    <Button Content="Xóa"
+                                                                            Command="{Binding DataContext.DeleteRoomTypeCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                            CommandParameter="{Binding}" 
+                                                                            Margin="5,0"
+                                                                            Background="#FF0000" Foreground="White"
+                                                                            FontWeight="Bold" Padding="5,2"
+                                                                            BorderBrush="#FF0000" BorderThickness="1"
+                                                                            Cursor="Hand">
+                                                                        <Button.Style>
+                                                                            <Style TargetType="Button">
+                                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding DataContext.Role, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="receptionist">
+                                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                    </Button>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                </GridView>
+                                            </ListView.View>
+                                        </ListView>
+                                    </DataTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+        </ContentControl>
+    </Grid>
+</UserControl>
